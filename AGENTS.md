@@ -28,7 +28,8 @@ Use this index when a user asks to inspect, apply, or extract a **single compone
 - `terminal/tmux/tmux.conf` — `osyx kyanite` theme + TPM plugin list.
 - `terminal/starship/starship.toml` — two-line rounded-pill prompt.
 - `terminal/fastfetch/config.jsonc` — Arch system summary invoked by Ghostty `initial-command`.
-- `terminal/bash/{bashrc,bashrc-tools.sh}` — standalone clean `.bashrc` template and idempotent snippet configuring `zoxide`, `eza`, `fzf`, `starship`, and 100k deduplicated history.
+- `terminal/micro/{settings.json,bindings.json}` — `micro` editor config (`material-tc` theme, `mkparents`, `softwrap`/`wordwrap`, `Alt-z` wrap toggle).
+- `terminal/bash/{bashrc,bashrc-tools.sh}` — standalone clean `.bashrc` template and idempotent snippet configuring `zoxide`, `eza`, `fzf`, `starship`, `EDITOR=micro`, and 100k deduplicated history.
 
 *(To install only a subset: use `--kde-only`, `--terminal-only`, `--restore-lockscreen`, `--restore-sddm`, `--user-only`, `--keep-layout`, or copy the relevant subfolder directly as shown in `README.md`.)*
 
@@ -60,11 +61,11 @@ Use this index when a user asks to inspect, apply, or extract a **single compone
    - Top panel widget `com.github.configurable_button` toggles between them via `plasma-apply-wallpaperimage`.
 
 ### Terminal, Fonts & CLI Tools (`terminal/`)
-1. **Required CLI & Font Packages:** `ghostty`, `tmux`, `starship`, `fastfetch`, `zoxide`, `eza`, `fzf`, `ttf-hack`, `ttf-jetbrains-mono-nerd`, `git`.
+1. **Required CLI & Font Packages:** `ghostty`, `tmux`, `starship`, `fastfetch`, `zoxide`, `eza`, `fzf`, `micro`, `ttf-hack`, `ttf-jetbrains-mono-nerd`, `git`.
 2. **Fonts:** Ghostty uses `Hack` (`ttf-hack`), while `ttf-jetbrains-mono-nerd` (`JetBrainsMono Nerd Font`) provides Nerd Font glyph fallback for Starship (``, ``/``, ``, ``, ``), Tmux tabs, and `eza --icons=always`.
 3. **Ghostty (`~/.config/ghostty/`):** `config` (`theme = arch-glow`, `gtk-titlebar-style = tabs`, `gtk-custom-css = ~/.config/ghostty/tabs.css`, 93% opacity + blur, `Hack` 14pt, `initial-command = fastfetch; exec $SHELL -l`), `themes/arch-glow`, `tabs.css`, and optional `shaders/cursor_tail.glsl`.
 4. **Tmux (`~/.tmux.conf`):** `osyx: kyanite` cyan 2-line bottom statusline, 50k history, mouse enabled, TPM plugins (`tpm`, `tmux-resurrect`, `tmux-continuum`, `tmux-better-mouse-mode`).
-5. **Starship (`~/.config/starship.toml`) & Fastfetch (`~/.config/fastfetch/config.jsonc`):** Two-line pill prompt + Arch summary.
+5. **Starship (`~/.config/starship.toml`), Fastfetch (`~/.config/fastfetch/config.jsonc`) & Micro (`~/.config/micro/`):** Two-line pill prompt, Arch summary, and `micro` (`material-tc` colorscheme, `mkparents`, `softwrap`/`wordwrap`, `Alt-z` wrap toggle, `EDITOR=micro`).
 6. **Bash Auto-Configuration (`terminal/bash/`):**
    - `terminal/bash/bashrc-tools.sh`: idempotent `# >>> my-arch-setup >>>` block configuring `zoxide init --cmd cd bash`, `eza` aliases (`ls`/`ll`/`la`/`lla`), `/usr/share/fzf/{key-bindings,completion}.bash`, persistent deduplicated history (`100000` + `PROMPT_COMMAND`), and `starship init bash`.
    - `terminal/bash/bashrc`: full standalone clean `.bashrc` template (used with `--replace-bashrc` or when `~/.bashrc` does not exist).

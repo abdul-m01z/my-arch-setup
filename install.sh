@@ -147,7 +147,7 @@ install_packages() {
     if [[ $DO_TERMINAL -eq 1 ]]; then
         pkgs+=(
             ghostty tmux starship fastfetch
-            zoxide eza fzf
+            zoxide eza fzf micro
             ttf-hack ttf-jetbrains-mono-nerd git
         )
     fi
@@ -330,19 +330,22 @@ PY
 }
 
 install_terminal() {
-    echo "==> Installing Ghostty, Tmux, Starship, and Fastfetch configs..."
+    echo "==> Installing Ghostty, Tmux, Starship, Fastfetch, and Micro configs..."
     backup_if_exists "$HOME/.config/ghostty"
     backup_if_exists "$HOME/.tmux.conf"
     backup_if_exists "$HOME/.config/starship.toml"
     backup_if_exists "$HOME/.config/fastfetch/config.jsonc"
+    backup_if_exists "$HOME/.config/micro/settings.json"
+    backup_if_exists "$HOME/.config/micro/bindings.json"
 
-    run "mkdir -p '$HOME/.config/ghostty/themes' '$HOME/.config/ghostty/shaders' '$HOME/.config/fastfetch'"
+    run "mkdir -p '$HOME/.config/ghostty/themes' '$HOME/.config/ghostty/shaders' '$HOME/.config/fastfetch' '$HOME/.config/micro'"
     run "cp -a '$REPO_DIR/terminal/ghostty/config' '$REPO_DIR/terminal/ghostty/tabs.css' '$HOME/.config/ghostty/'"
     run "cp -a '$REPO_DIR/terminal/ghostty/themes/arch-glow' '$HOME/.config/ghostty/themes/'"
     run "cp -a '$REPO_DIR/terminal/ghostty/shaders/cursor_tail.glsl' '$REPO_DIR/terminal/ghostty/shaders/LICENSE' '$HOME/.config/ghostty/shaders/'"
     run "cp -a '$REPO_DIR/terminal/tmux/tmux.conf' '$HOME/.tmux.conf'"
     run "cp -a '$REPO_DIR/terminal/starship/starship.toml' '$HOME/.config/starship.toml'"
     run "cp -a '$REPO_DIR/terminal/fastfetch/config.jsonc' '$HOME/.config/fastfetch/config.jsonc'"
+    run "cp -a '$REPO_DIR/terminal/micro/settings.json' '$REPO_DIR/terminal/micro/bindings.json' '$HOME/.config/micro/'"
 
     if [[ $DO_BASHRC -eq 1 ]]; then
         configure_bashrc

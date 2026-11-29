@@ -55,6 +55,9 @@ alias clear="clear && printf '\e[3J'"
 if command -v bat >/dev/null 2>&1; then
     alias cat='bat'
 fi
+if command -v micro >/dev/null 2>&1; then
+    export EDITOR=micro
+fi
 
 export HISTSIZE=100000
 export HISTFILESIZE=100000

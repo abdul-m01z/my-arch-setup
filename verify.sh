@@ -25,7 +25,7 @@ check_grep() {
 }
 
 echo "=== 1. Core Packages ==="
-for pkg in plasma-desktop plasma-workspace kwin aurorae kvantum kvantum-qt5 plasma5-integration breeze breeze-gtk kde-gtk-config ocean-sound-theme knighttime sddm sddm-kcm ghostty tmux starship fastfetch zoxide eza fzf ttf-hack ttf-jetbrains-mono-nerd; do
+for pkg in plasma-desktop plasma-workspace kwin aurorae kvantum kvantum-qt5 plasma5-integration breeze breeze-gtk kde-gtk-config ocean-sound-theme knighttime sddm sddm-kcm ghostty tmux starship fastfetch zoxide eza fzf micro ttf-hack ttf-jetbrains-mono-nerd; do
     if ver=$(pacman -Q "$pkg" 2>/dev/null); then
         ok "$ver"
     else
@@ -113,13 +113,15 @@ else
     fi
 fi
 
-echo "=== 7. Terminal & CLI Tools (Ghostty, Tmux, Starship, Fastfetch, Zoxide, Eza, FZF) ==="
+echo "=== 7. Terminal & CLI Tools (Ghostty, Tmux, Starship, Fastfetch, Zoxide, Eza, FZF, Micro) ==="
 check_file "$HOME/.config/ghostty/config" "Ghostty config"
 check_file "$HOME/.config/ghostty/tabs.css" "Ghostty tabs.css"
 check_file "$HOME/.config/ghostty/themes/arch-glow" "Ghostty arch-glow theme"
 check_file "$HOME/.tmux.conf" "Tmux config (~/.tmux.conf)"
 check_file "$HOME/.config/starship.toml" "Starship config"
 check_file "$HOME/.config/fastfetch/config.jsonc" "Fastfetch config"
+check_file "$HOME/.config/micro/settings.json" "Micro settings.json"
+check_file "$HOME/.config/micro/bindings.json" "Micro bindings.json"
 if command -v ghostty >/dev/null 2>&1; then
     if ghostty +validate-config >/dev/null 2>&1; then
         ok "ghostty +validate-config passed"
@@ -143,6 +145,7 @@ check_grep "$HOME/.bashrc" 'starship init bash' "~/.bashrc initializes starship"
 check_grep "$HOME/.bashrc" 'zoxide init' "~/.bashrc initializes zoxide"
 check_grep "$HOME/.bashrc" 'eza' "~/.bashrc aliases eza"
 check_grep "$HOME/.bashrc" 'fzf' "~/.bashrc sources fzf keybindings/completion"
+check_grep "$HOME/.bashrc" 'EDITOR=micro' "~/.bashrc exports EDITOR=micro"
 for p in tpm tmux-resurrect tmux-continuum tmux-better-mouse-mode; do
     if [[ -d "$HOME/.tmux/plugins/$p" ]]; then
         ok "Tmux plugin installed: $p"

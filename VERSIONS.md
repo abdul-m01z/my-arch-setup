@@ -43,6 +43,7 @@ Captured on **Arch Linux** (`2026-11-29`).
 | `zoxide` | `0.10.0-1` | Smart `cd` replacement (`zoxide init --cmd cd bash` in `~/.bashrc`) |
 | `eza` | `0.23.5-2` | Modern `ls` replacement with icons (`ls`/`ll`/`la`/`lla` aliases) |
 | `fzf` | `0.74.5-1` | Fuzzy finder (`Ctrl+R` history + tab completion in `~/.bashrc`) |
+| `micro` | `2.0.15-3` | Terminal editor (`material-tc`, `mkparents`, `softwrap`/`wordwrap`, `Alt-z` wrap toggle, `EDITOR=micro`) |
 | `bat` *(optional)* | `0.26.1-3` | Syntax-highlighted `cat` alias if installed |
 | `ttf-hack` | `3.003-7` | Primary Ghostty monospace font (`font-family = Hack`) |
 | `ttf-jetbrains-mono-nerd` | `3.5.1-2` | Nerd Font (`JetBrainsMono Nerd Font`) providing Arch/git/pill/eza icons |

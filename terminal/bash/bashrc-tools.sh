@@ -22,11 +22,14 @@ if [ -f /usr/share/fzf/completion.bash ]; then
     source /usr/share/fzf/completion.bash
 fi
 
-# Colorized grep & full scrollback clear
+# Colorized grep, full scrollback clear & default editor
 alias grep='grep --color=auto'
 alias clear="clear && printf '\e[3J'"
 if command -v bat >/dev/null 2>&1; then
     alias cat='bat'
+fi
+if command -v micro >/dev/null 2>&1; then
+    export EDITOR=micro
 fi
 
 # Persistent, deduplicated Bash history
