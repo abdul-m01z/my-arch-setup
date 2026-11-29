@@ -1,0 +1,70 @@
+# Clean, portable ~/.bashrc template for my-arch-setup
+# Use directly on a fresh Arch install or source via install.sh --replace-bashrc
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+# Ensure ~/.local/bin is in PATH
+export PATH="$HOME/.local/bin:$PATH"
+
+# Default prompt fallback before Starship loads
+PS1='[\u@\h \W]\$ '
+
+# Optional yazi cwd wrapper (cd to last directory on quit)
+if command -v yazi >/dev/null 2>&1; then
+    function y() {
+        local tmp cwd
+        tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+        command yazi "$@" --cwd-file="$tmp"
+        IFS= read -r -d '' cwd < "$tmp"
+        [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+        command rm -f -- "$tmp"
+    }
+fi
+
+# Optional pyenv init
+if [[ -d "$HOME/.pyenv/bin" ]]; then
+    export PYENV_ROOT="$HOME/.pyenv"
+    export PATH="$PYENV_ROOT/bin:$PATH"
+    command -v pyenv >/dev/null 2>&1 && eval "$(pyenv init -)"
+fi
+
+# >>> my-arch-setup >>>
+# Interactive shell enhancements (zoxide, eza, fzf, starship)
+
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init --cmd cd bash)"
+fi
+
+if command -v eza >/dev/null 2>&1; then
+    alias ls='eza --icons=always'
+    alias ll='eza --icons=always -l'
+    alias la='eza --icons=always -a'
+    alias lla='eza --icons=always -la'
+fi
+
+if [ -f /usr/share/fzf/key-bindings.bash ]; then
+    source /usr/share/fzf/key-bindings.bash
+fi
+if [ -f /usr/share/fzf/completion.bash ]; then
+    source /usr/share/fzf/completion.bash
+fi
+
+alias grep='grep --color=auto'
+alias clear="clear && printf '\e[3J'"
+if command -v bat >/dev/null 2>&1; then
+    alias cat='bat'
+fi
+
+export HISTSIZE=100000
+export HISTFILESIZE=100000
+shopt -s histappend
+export HISTCONTROL=ignoreboth:erasedups
+if [[ "${PROMPT_COMMAND:-}" != *"history -a"* ]]; then
+    export PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+fi
+
+if command -v starship >/dev/null 2>&1; then
+    eval "$(starship init bash)"
+fi
+# <<< my-arch-setup <<<

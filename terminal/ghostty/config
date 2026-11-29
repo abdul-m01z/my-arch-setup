@@ -1,0 +1,52 @@
+# ---- Theme ----
+#config-file = ?auto/theme.ghostty
+theme = arch-glow
+
+#custom-shader = shaders/cursor_tail.glsl
+initial-command = fastfetch; exec $SHELL -l
+clipboard-paste-protection = false
+shell-integration-features = no-cursor
+cursor-style = bar
+scrollback-limit = 10000000
+window-width = 120
+window-height = 32
+window-padding-x = 8
+window-padding-y = 6
+
+# ---- Tabs & Window Chrome ----
+window-decoration = client
+window-theme = ghostty
+gtk-titlebar-style = tabs
+gtk-toolbar-style = flat
+gtk-wide-tabs = false
+gtk-custom-css = ~/.config/ghostty/tabs.css
+
+background-opacity = 0.93
+background-blur = true
+unfocused-split-opacity = 0.93
+
+font-family = Hack
+font-size = 14
+font-feature = calt
+link-url = true
+mouse-scroll-multiplier = 1
+
+# ---- Keybind ----
+
+keybind = ctrl+l=clear_screen
+keybind = chain=text:\x0c
+
+keybind = ctrl+equal=increase_font_size:2
+keybind = ctrl+minus=decrease_font_size:2
+
+
+keybind = ctrl+page_down=next_tab
+keybind = ctrl+page_up=previous_tab
+
+
+keybind = ctrl+shift+t=new_tab
+keybind = ctrl+shift+w=close_tab
+
+
+keybind = ctrl+alt+r=reload_config
+keybind = ctrl+shift+alt+comma=open_config

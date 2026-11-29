@@ -1,0 +1,213 @@
+/* Sleek slim underline tabs for Ghostty (merged titlebar + arch-glow theme) */
+
+/* Top bar / merged tabbar backdrop & opacity matching terminal background */
+toolbarview > .top-bar {
+  background-color: color-mix(in srgb, var(--ghostty-bg, #0a0e16) 93%, transparent);
+  color: var(--ghostty-fg, #c5e8f7);
+  box-shadow: inset 0 -1px rgba(127, 220, 255, 0.14);
+}
+
+toolbarview > .top-bar:backdrop {
+  background-color: color-mix(in srgb, var(--ghostty-bg, #0a0e16) 88%, transparent);
+}
+
+/* Force compact ~28px total height across tabbar containers */
+tabbar,
+tabbar .box,
+tabbar scrolledwindow,
+tabbar tabbox {
+  min-height: 28px;
+  padding: 0;
+  margin: 0;
+}
+
+tabbar tabbox {
+  padding: 0 2px;
+}
+
+tabbar tabbox > tabboxchild {
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+}
+
+tabbar tabbox > separator {
+  margin-top: 6px;
+  margin-bottom: 6px;
+  min-width: 1px;
+  background-color: rgba(127, 220, 255, 0.14);
+}
+
+/* Individual tabs: flat, slim, cyan underline indicator */
+tabbar tab {
+  min-height: 28px;
+  padding: 0 8px;
+  margin: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: color-mix(in srgb, var(--ghostty-fg, #c5e8f7) 72%, transparent);
+  font-weight: normal;
+  box-shadow: inset 0 -2px transparent;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+tabbar tab:hover {
+  background-color: rgba(127, 220, 255, 0.06);
+  color: color-mix(in srgb, var(--ghostty-fg, #c5e8f7) 92%, transparent);
+  box-shadow: inset 0 -2px rgba(127, 220, 255, 0.32);
+}
+
+tabbar tab:selected {
+  background-color: rgba(22, 50, 79, 0.45);
+  color: #e6f6ff;
+  font-weight: 600;
+  box-shadow: inset 0 -2px #7fdcff;
+}
+
+tabbar tab:selected:hover {
+  background-color: rgba(22, 50, 79, 0.62);
+  box-shadow: inset 0 -2px #8fdcff;
+}
+
+tabbar tab:selected:backdrop {
+  background-color: rgba(22, 50, 79, 0.28);
+  color: color-mix(in srgb, var(--ghostty-fg, #c5e8f7) 82%, transparent);
+  box-shadow: inset 0 -2px rgba(127, 220, 255, 0.45);
+}
+
+/* Keep single-tab merged titlebar clean without heavy pill/underline noise */
+tabbar tabbox.single-tab tab,
+tabbar tabbox.single-tab tab:hover,
+tabbar tabbox.single-tab tab:active {
+  background-color: transparent;
+  color: color-mix(in srgb, var(--ghostty-fg, #c5e8f7) 86%, transparent);
+  font-weight: 500;
+  box-shadow: inset 0 -2px transparent;
+}
+
+tabbar tab .tab-title {
+  font-size: 0.92em;
+  margin: 0 4px;
+}
+
+/* Compact close & status indicator buttons inside tabs */
+tabbar tab button.image-button {
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0;
+  margin: 0 0 0 2px;
+  border-radius: 4px;
+  color: color-mix(in srgb, var(--ghostty-fg, #c5e8f7) 60%, transparent);
+}
+
+tabbar tab button.image-button:hover {
+  background-color: rgba(255, 107, 129, 0.22);
+  color: #ff8fa0;
+}
+
+tabbar tab button.image-button > image {
+  -gtk-icon-size: 12px;
+}
+
+/* Bell / needs-attention indicator & drag-reorder drop marker */
+tabbar tab indicator {
+  min-height: 2px;
+  border-radius: 1px;
+  background: #a78bfa;
+  transform: translateY(0);
+}
+
+tabbar tabbox > revealer > indicator {
+  background: #7fdcff;
+}
+
+dnd tab {
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 4px;
+  background-color: color-mix(in srgb, var(--ghostty-bg, #0a0e16) 96%, transparent);
+  color: #e6f6ff;
+  box-shadow: inset 0 0 0 1px rgba(127, 220, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* Compact start/end action buttons (New Tab, Tab Overview, Main Menu) */
+tabbar .start-action,
+tabbar .end-action {
+  padding: 2px 4px;
+  margin: 0;
+  min-height: 0;
+}
+
+tabbar .start-action > box,
+tabbar .end-action > box {
+  border-spacing: 2px;
+}
+
+tabbar .start-action button,
+tabbar .end-action button,
+tabbar .start-action splitbutton > button,
+tabbar .start-action splitbutton > menubutton > button,
+tabbar .end-action menubutton > button {
+  min-height: 22px;
+  min-width: 22px;
+  padding: 1px 4px;
+  margin: 0;
+  border-radius: 5px;
+  color: color-mix(in srgb, var(--ghostty-fg, #c5e8f7) 75%, transparent);
+}
+
+tabbar .start-action splitbutton > separator {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+tabbar .start-action button:hover,
+tabbar .end-action button:hover,
+tabbar .start-action splitbutton > button:hover,
+tabbar .start-action splitbutton > menubutton > button:hover,
+tabbar .end-action menubutton > button:hover {
+  background-color: rgba(127, 220, 255, 0.12);
+  color: #e6f6ff;
+}
+
+/* Compact GTK window controls (minimize / maximize / close) */
+tabbar windowcontrols {
+  border-spacing: 2px;
+  margin: 0;
+  padding: 0;
+}
+
+tabbar windowcontrols > .icon {
+  margin: 2px 4px;
+  min-width: 16px;
+  min-height: 16px;
+}
+
+tabbar windowcontrols > button {
+  min-height: 22px;
+  min-width: 22px;
+  padding: 1px;
+  margin: 0;
+}
+
+tabbar windowcontrols > button > image {
+  background-color: transparent;
+  padding: 2px;
+  margin: 0;
+  border-radius: 99px;
+}
+
+tabbar windowcontrols > button:hover > image {
+  background-color: rgba(197, 232, 247, 0.14);
+}
+
+tabbar windowcontrols > button.close:hover > image {
+  background-color: rgba(255, 107, 129, 0.28);
+  color: #ff8fa0;
+}
+
+tabbar .box:backdrop > scrolledwindow,
+tabbar .box:backdrop > .start-action,
+tabbar .box:backdrop > .end-action {
+  filter: opacity(0.75);
+}

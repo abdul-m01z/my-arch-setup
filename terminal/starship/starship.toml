@@ -1,0 +1,60 @@
+# Adds a blank line between shell prompts
+add_newline = true
+scan_timeout = 1000
+# Changed the connection lines to a lighter gray hex code (#9399b2) so they pop on dark backgrounds
+format = """
+[╭─ ](bold fg:#9399b2)\
+$os\
+$username\
+$directory\
+$git_branch\
+$python\
+$cmd_duration\
+\n[╰─](bold fg:#9399b2)\
+$character"""
+
+# ─── OS & USERNAME (Fused Bubble) ─────────────────────────────
+[os]
+disabled = false
+format = "[](fg:#89b4fa)[$symbol](bg:#89b4fa fg:#000000)"
+
+[os.symbols]
+Arch = " "
+
+[username]
+show_always = true
+format = "[$user](bg:#89b4fa fg:#000000 bold)[ ](fg:#89b4fa)"
+
+# ─── DIRECTORY ────────────────────────────────────────────────
+[directory]
+format = "[](fg:#cba6f7)[ $path](bg:#cba6f7 fg:#000000 bold)[ ](fg:#cba6f7)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+# ─── GIT STATUS ───────────────────────────────────────────────
+[git_branch]
+format = "[](fg:#a6e3a1)[ $branch](bg:#a6e3a1 fg:#000000 bold)[ ](fg:#a6e3a1)"
+
+
+# ─── CONTEXTUAL LANGUAGES ─────────────────────────────────────
+
+[python]
+format = '[](fg:#f9e2af)[ $virtualenv](bg:#f9e2af fg:#000000 bold)[ ](fg:#f9e2af)'
+
+# Disable regular file detection so the bubble ONLY appears when a venv is active
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
+# ─── COMMAND DURATION ─────────────────────────────────────────
+# Changed to bright yellow background with pure black text for maximum visibility
+[cmd_duration]
+min_time = 100
+show_milliseconds = false
+format = "[](fg:#f9e2af)[ $duration](bg:#f9e2af fg:#000000 bold)[ ](fg:#f9e2af)"
+
+# ─── PROMPT CHARACTER ─────────────────────────────────────────
+# Changed to a single arrow and made it bright white
+[character]
+success_symbol = "[ ❯](bold bright-white)"
+error_symbol = "[ ❯](bold bright-red)"

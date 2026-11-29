@@ -1,0 +1,27 @@
+[General]
+Number of Actions=0
+
+[PlasmaViews][Panel 301]
+alignment=132
+floating=0
+floatingApplets=0
+panelOpacity=0
+panelVisibility=0
+shell=org.kde.plasma.desktop
+
+[PlasmaViews][Panel 301][Defaults]
+thickness=32
+
+[PlasmaViews][Panel 355]
+alignment=132
+floating=0
+panelLengthMode=0
+panelOpacity=1
+panelVisibility=0
+shell=org.kde.plasma.desktop
+
+[PlasmaViews][Panel 355][Defaults]
+maxLength=634
+minLength=331
+offset=290
+thickness=48
