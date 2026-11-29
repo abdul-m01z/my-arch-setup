@@ -1,10 +1,5 @@
 # >>> my-arch-setup >>>
-# Interactive shell enhancements (zoxide, eza, fzf, starship)
-
-# Zoxide (replaces cd with smart frecency jumping)
-if command -v zoxide >/dev/null 2>&1; then
-    eval "$(zoxide init --cmd cd bash)"
-fi
+# Visual shell & editor configuration (eza, micro, starship)
 
 # Eza (modern ls with Nerd Font icons)
 if command -v eza >/dev/null 2>&1; then
@@ -12,14 +7,6 @@ if command -v eza >/dev/null 2>&1; then
     alias ll='eza --icons=always -l'
     alias la='eza --icons=always -a'
     alias lla='eza --icons=always -la'
-fi
-
-# FZF (Ctrl+R fuzzy history & Tab fuzzy completion)
-if [ -f /usr/share/fzf/key-bindings.bash ]; then
-    source /usr/share/fzf/key-bindings.bash
-fi
-if [ -f /usr/share/fzf/completion.bash ]; then
-    source /usr/share/fzf/completion.bash
 fi
 
 # Colorized grep, full scrollback clear & default editor

@@ -25,7 +25,7 @@ check_grep() {
 }
 
 echo "=== 1. Core Packages ==="
-for pkg in plasma-desktop plasma-workspace kwin aurorae kvantum kvantum-qt5 plasma5-integration breeze breeze-gtk kde-gtk-config ocean-sound-theme knighttime sddm sddm-kcm ghostty tmux starship fastfetch zoxide eza fzf micro ttf-hack ttf-jetbrains-mono-nerd; do
+for pkg in plasma-desktop plasma-workspace kwin aurorae kvantum kvantum-qt5 plasma5-integration breeze breeze-gtk kde-gtk-config ocean-sound-theme knighttime sddm sddm-kcm ghostty tmux starship fastfetch eza micro ttf-hack ttf-jetbrains-mono-nerd; do
     if ver=$(pacman -Q "$pkg" 2>/dev/null); then
         ok "$ver"
     else
@@ -113,7 +113,7 @@ else
     fi
 fi
 
-echo "=== 7. Terminal & CLI Tools (Ghostty, Tmux, Starship, Fastfetch, Zoxide, Eza, FZF, Micro) ==="
+echo "=== 7. Terminal & Visual Shell Tools (Ghostty, Tmux, Starship, Fastfetch, Eza, Micro) ==="
 check_file "$HOME/.config/ghostty/config" "Ghostty config"
 check_file "$HOME/.config/ghostty/tabs.css" "Ghostty tabs.css"
 check_file "$HOME/.config/ghostty/themes/arch-glow" "Ghostty arch-glow theme"
@@ -142,9 +142,7 @@ else
     warn "Nerd Font fallback not resolved (Starship/Tmux/eza icons may miss glyphs)"
 fi
 check_grep "$HOME/.bashrc" 'starship init bash' "~/.bashrc initializes starship"
-check_grep "$HOME/.bashrc" 'zoxide init' "~/.bashrc initializes zoxide"
 check_grep "$HOME/.bashrc" 'eza' "~/.bashrc aliases eza"
-check_grep "$HOME/.bashrc" 'fzf' "~/.bashrc sources fzf keybindings/completion"
 check_grep "$HOME/.bashrc" 'EDITOR=micro' "~/.bashrc exports EDITOR=micro"
 for p in tpm tmux-resurrect tmux-continuum tmux-better-mouse-mode; do
     if [[ -d "$HOME/.tmux/plugins/$p" ]]; then

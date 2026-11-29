@@ -30,24 +30,13 @@ if [[ -d "$HOME/.pyenv/bin" ]]; then
 fi
 
 # >>> my-arch-setup >>>
-# Interactive shell enhancements (zoxide, eza, fzf, starship)
-
-if command -v zoxide >/dev/null 2>&1; then
-    eval "$(zoxide init --cmd cd bash)"
-fi
+# Visual shell & editor configuration (eza, micro, starship)
 
 if command -v eza >/dev/null 2>&1; then
     alias ls='eza --icons=always'
     alias ll='eza --icons=always -l'
     alias la='eza --icons=always -a'
     alias lla='eza --icons=always -la'
-fi
-
-if [ -f /usr/share/fzf/key-bindings.bash ]; then
-    source /usr/share/fzf/key-bindings.bash
-fi
-if [ -f /usr/share/fzf/completion.bash ]; then
-    source /usr/share/fzf/completion.bash
 fi
 
 alias grep='grep --color=auto'

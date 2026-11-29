@@ -26,7 +26,7 @@ Installs or restores the full Arch Linux + KDE Plasma 6 + Wayland + SDDM + Termi
 Options:
   --all                 Full install/restore (packages, KDE, layout, lockscreen, SDDM, terminal) [default]
   --kde-only            Apply KDE/SDDM/lockscreen setup only (skip terminal/shell configs)
-  --terminal-only       Apply Ghostty/Tmux/Starship/Fastfetch/zoxide/eza/fzf + ~/.bashrc setup only
+  --terminal-only       Apply Ghostty/Tmux/Starship/Fastfetch/eza/Micro + ~/.bashrc setup only
   --user-only           Apply only user-level ~/.config and ~/.local/share items (no sudo/SDDM/pacman)
   --restore-lockscreen  Re-sync ~/.local/share/plasma/shells/org.kde.plasma.desktop from system + overlay custom QMLs
   --restore-sddm        Restore only SDDM configs, cyberpunk_blue theme, Sweet-cursors, and KogniGear font (uses sudo)
@@ -147,7 +147,7 @@ install_packages() {
     if [[ $DO_TERMINAL -eq 1 ]]; then
         pkgs+=(
             ghostty tmux starship fastfetch
-            zoxide eza fzf micro
+            eza micro
             ttf-hack ttf-jetbrains-mono-nerd git
         )
     fi
@@ -315,8 +315,8 @@ with open(bashrc_path, "w", encoding="utf-8") as f:
     f.write(out)
 PY
         fi
-    elif grep -q 'starship init bash' "$bashrc" && grep -q 'zoxide init' "$bashrc" && grep -q 'eza' "$bashrc" && grep -q 'fzf' "$bashrc"; then
-        echo "==> ~/.bashrc already configures zoxide, eza, fzf, and starship."
+    elif grep -q 'starship init bash' "$bashrc" && grep -q 'eza' "$bashrc" && grep -q 'EDITOR=micro' "$bashrc"; then
+        echo "==> ~/.bashrc already configures eza, micro, and starship."
     else
         echo "==> Appending shell tools config block to ~/.bashrc..."
         backup_if_exists "$bashrc"

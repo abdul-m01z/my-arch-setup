@@ -40,9 +40,7 @@ Captured on **Arch Linux** (`2026-11-29`).
 | `tmux` | `3.8-1` | Terminal multiplexer (`osyx kyanite` cyan statusline) |
 | `starship` | `1.27.0-1` | Two-line bubble-pill prompt (`~/.config/starship.toml`) |
 | `fastfetch` | `2.70.0-1` | System summary auto-launched by Ghostty `initial-command` |
-| `zoxide` | `0.10.0-1` | Smart `cd` replacement (`zoxide init --cmd cd bash` in `~/.bashrc`) |
-| `eza` | `0.23.5-2` | Modern `ls` replacement with icons (`ls`/`ll`/`la`/`lla` aliases) |
-| `fzf` | `0.74.5-1` | Fuzzy finder (`Ctrl+R` history + tab completion in `~/.bashrc`) |
+| `eza` | `0.23.5-2` | Modern `ls` replacement with Nerd Font icons (`ls`/`ll`/`la`/`lla` aliases) |
 | `micro` | `2.0.15-3` | Terminal editor (`material-tc`, `mkparents`, `softwrap`/`wordwrap`, `Alt-z` wrap toggle, `EDITOR=micro`) |
 | `bat` *(optional)* | `0.26.1-3` | Syntax-highlighted `cat` alias if installed |
 | `ttf-hack` | `3.003-7` | Primary Ghostty monospace font (`font-family = Hack`) |

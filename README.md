@@ -1,6 +1,6 @@
 # my-arch-setup
 
-Self-contained **Arch Linux + KDE Plasma 6 (Wayland) + SDDM + Terminal/Shell** ricing repository built around **Sweet Dark**, **Kvantum**, **candy-icons**, a custom **Cyberpunk Blue SDDM (`sddm-astronaut-theme`)** + matching **Win+L Lock Screen**, **Arch Simple Blue** splash screen, a **top-bar wallpaper toggle** (`arch_fill.png` ↔ `arch_outline.png`), and a unified **Ghostty + Tmux + Starship + Fastfetch + Zoxide + Eza + FZF** terminal setup.
+Self-contained **Arch Linux + KDE Plasma 6 (Wayland) + SDDM + Terminal/Shell** ricing repository built around **Sweet Dark**, **Kvantum**, **candy-icons**, a custom **Cyberpunk Blue SDDM (`sddm-astronaut-theme`)** + matching **Win+L Lock Screen**, **Arch Simple Blue** splash screen, a **top-bar wallpaper toggle** (`arch_fill.png` ↔ `arch_outline.png`), and a unified **Ghostty + Tmux + Starship + Fastfetch + Eza + Micro** terminal setup.
 
 ---
 
@@ -55,12 +55,10 @@ Tested on **Arch Linux** with **KDE Plasma `6.8.0-1`** (`kwin_wayland`), **Qt `6
 | **Tmux** | `tmux 3.8-1` | `osyx: kyanite` cyan 2-line bottom statusbar, 50k scrollback, `tmux-resurrect`, `tmux-continuum`, `tmux-better-mouse-mode` via TPM |
 | **Starship** | `starship 1.27.0-1` | Two-line rounded-pill prompt (`OS + user`, `directory`, `git_branch`, active-only `python` venv, `cmd_duration >= 100ms`) |
 | **Fastfetch** | `fastfetch 2.70.0-1` | Arch logo + cyan keys, auto-launched via Ghostty `initial-command` |
-| **Zoxide** | `zoxide 0.10.0-1` | Replaces `cd` via `eval "$(zoxide init --cmd cd bash)"` |
 | **Eza** | `eza 0.23.5-2` | Icon-enabled `ls` / `ll` / `la` / `lla` aliases (`--icons=always`) |
-| **FZF** | `fzf 0.74.5-1` | `Ctrl+R` fuzzy history & Tab completion via `/usr/share/fzf/*.bash` |
 | **Micro** | `micro 2.0.15-3` | `material-tc` colorscheme, `mkparents`, `softwrap`/`wordwrap`, `Alt-z` wrap toggle, `EDITOR=micro` |
 | **Fonts** | `ttf-hack 3.003-7`, `ttf-jetbrains-mono-nerd 3.5.1-2` | `Hack` for terminal text + **`JetBrainsMono Nerd Font`** fallback for Starship/Tmux/eza icons |
-| **Bash Config** | [bashrc-tools.sh](terminal/bash/bashrc-tools.sh) & [bashrc](terminal/bash/bashrc) | Auto-configures `zoxide`, `eza`, `fzf`, `starship`, and 100k deduplicated history in `~/.bashrc` |
+| **Bash Config** | [bashrc-tools.sh](terminal/bash/bashrc-tools.sh) & [bashrc](terminal/bash/bashrc) | Auto-configures `eza`, `EDITOR=micro`, `starship`, and 100k deduplicated history in `~/.bashrc` |
 
 ---
 
@@ -90,7 +88,7 @@ Enable SDDM on a fresh system if needed (`sudo systemctl enable sddm`) and log o
   ```bash
   ./install.sh --kde-only && ./verify.sh
   ```
-- **Install/restore only Ghostty + Tmux + Starship + Fastfetch + CLI tools:**
+- **Install/restore only Ghostty + Tmux + Starship + Fastfetch + Eza + Micro:**
   ```bash
   ./install.sh --terminal-only && ./verify.sh
   ```
@@ -147,7 +145,7 @@ my-arch-setup/
     ├── starship/starship.toml                 # Two-line pill prompt
     ├── fastfetch/config.jsonc                 # Arch logo + cyan keys
     ├── micro/{settings.json,bindings.json}    # material-tc theme, wrap settings & Alt-z toggle
-    └── bash/{bashrc,bashrc-tools.sh}          # Full .bashrc template & modular zoxide/eza/fzf/starship/EDITOR block
+    └── bash/{bashrc,bashrc-tools.sh}          # Full .bashrc template & modular eza/starship/EDITOR block
 ```
 
 ### Grabbing a Single Component Manually
@@ -167,9 +165,9 @@ my-arch-setup/
   cp -a terminal/tmux/tmux.conf ~/.tmux.conf
   git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm && ~/.tmux/plugins/tpm/bin/install_plugins
   ```
-- **Just Starship + CLI tools (`zoxide`, `eza`, `fzf`):**
+- **Just Starship + Eza + Bash styling:**
   ```bash
-  sudo pacman -S --needed starship zoxide eza fzf ttf-jetbrains-mono-nerd
+  sudo pacman -S --needed starship eza ttf-jetbrains-mono-nerd
   cp -a terminal/starship/starship.toml ~/.config/starship.toml
   cat terminal/bash/bashrc-tools.sh >> ~/.bashrc && source ~/.bashrc
   ```
