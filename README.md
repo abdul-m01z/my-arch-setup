@@ -6,15 +6,21 @@ Self-contained **Arch Linux + KDE Plasma 6 (Wayland) + SDDM + Terminal/Shell** r
 
 ## Screenshots
 
-> Add your screenshots to `docs/screenshots/` (`desktop.png`, `lockscreen.png`, `sddm.png`, `terminal.png`) before pushing publicly.
-
-| Desktop (`Sweet` + Top Global Menu + Bottom Dock) | Terminal (`Ghostty` + `Tmux` + `Starship` + `Fastfetch`) |
+| Desktop (`arch_fill.png` + Top Global Menu + Bottom Dock) | Desktop (`arch_outline.png` toggled via top-bar button) |
 | :---: | :---: |
-| ![Desktop Preview](docs/screenshots/desktop.png) | ![Terminal Preview](docs/screenshots/terminal.png) |
+| ![Desktop Filled](docs/screenshots/desktop_arch_filled.png) | ![Desktop Outlined](docs/screenshots/desktop_arch_outlined.png) |
 
-| Lock Screen (`Win+L` Cyberpunk Blue QML) | SDDM Login (`sddm-astronaut-theme` `cyberpunk_blue`) |
+| Dolphin (`Sweet` Kvantum + `Sweet-Dark-transparent` + `candy-icons` + Global Menu) | Ghostty (`arch-glow` + Slim `tabs.css` + `fastfetch`) |
 | :---: | :---: |
-| ![Lock Screen Preview](docs/screenshots/lockscreen.png) | ![SDDM Preview](docs/screenshots/sddm.png) |
+| ![Dolphin Preview](docs/screenshots/dolphin.png) | ![Ghostty Preview](docs/screenshots/ghostty.png) |
+
+| Starship (Pill Prompt: Arch + Path + Git + Venv + Duration) | Tmux (`osyx kyanite` Statusbar + `eza` Icons) |
+| :---: | :---: |
+| ![Starship Preview](docs/screenshots/starship.png) | ![Tmux Preview](docs/screenshots/tmux.png) |
+
+| Lock Screen (`Win+L` Custom Cyberpunk QML) | SDDM Login (`sddm-astronaut-theme` `cyberpunk_blue`) |
+| :---: | :---: |
+| ![Lock Screen Preview](docs/screenshots/lockscreen_kde.png) | ![SDDM Preview](docs/screenshots/sddm.png) |
 
 ---
 
