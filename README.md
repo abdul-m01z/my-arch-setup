@@ -22,6 +22,10 @@ Self-contained **Arch Linux + KDE Plasma 6 (Wayland) + SDDM + Terminal/Shell** r
 | :---: | :---: |
 | ![Lock Screen Preview](docs/screenshots/lockscreen_kde.png) | ![SDDM Preview](docs/screenshots/sddm.png) |
 
+| Splash Screen (`archsimpleblue`) |
+| :---: |
+| ![Splash Screen Preview](docs/screenshots/splash_screen.png) |
+
 ---
 
 ## What's Inside & Tested Versions
