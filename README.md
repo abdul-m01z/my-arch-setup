@@ -6,25 +6,33 @@ Self-contained **Arch Linux + KDE Plasma 6 (Wayland) + SDDM + Terminal/Shell** r
 
 ## Screenshots
 
+| Top-Bar Wallpaper Toggle Demo (`arch_fill.png` ↔ `arch_outline.png`) |
+| :---: |
+| ![Wallpaper Toggle Demo](docs/screenshots/wallpaper_toggle.gif) |
+
 | Desktop (`arch_fill.png` + Top Global Menu + Bottom Dock) | Desktop (`arch_outline.png` toggled via top-bar button) |
 | :---: | :---: |
-| ![Desktop Filled](docs/screenshots/desktop_arch_filled.png) | ![Desktop Outlined](docs/screenshots/desktop_arch_outlined.png) |
+| ![Desktop Filled](docs/screenshots/desktop_arch_filled.jpg) | ![Desktop Outlined](docs/screenshots/desktop_arch_outlined.jpg) |
+
+| Start Menu (Kickoff Favorites + `candy-icons` over `arch_outline.png`) |
+| :---: |
+| ![Start Menu Preview](docs/screenshots/start_menu.jpg) |
 
 | Dolphin (`Sweet` Kvantum + `Sweet-Dark-transparent` + `candy-icons` + Global Menu) | Ghostty (`arch-glow` + Slim `tabs.css` + `fastfetch`) |
 | :---: | :---: |
-| ![Dolphin Preview](docs/screenshots/dolphin.png) | ![Ghostty Preview](docs/screenshots/ghostty.png) |
+| ![Dolphin Preview](docs/screenshots/dolphin.jpg) | ![Ghostty Preview](docs/screenshots/ghostty.jpg) |
 
 | Starship (Pill Prompt: Arch + Path + Git + Venv + Duration) | Tmux (`osyx kyanite` Statusbar + `eza` Icons) |
 | :---: | :---: |
-| ![Starship Preview](docs/screenshots/starship.png) | ![Tmux Preview](docs/screenshots/tmux.png) |
+| ![Starship Preview](docs/screenshots/starship.jpg) | ![Tmux Preview](docs/screenshots/tmux.jpg) |
 
 | Lock Screen (`Win+L` Custom Cyberpunk QML) | SDDM Login (`sddm-astronaut-theme` `cyberpunk_blue`) |
 | :---: | :---: |
-| ![Lock Screen Preview](docs/screenshots/lockscreen_kde.png) | ![SDDM Preview](docs/screenshots/sddm.png) |
+| ![Lock Screen Preview](docs/screenshots/lockscreen_kde.jpg) | ![SDDM Preview](docs/screenshots/sddm.jpg) |
 
 | Splash Screen (`archsimpleblue`) | Micro Editor (`material-tc` + `softwrap` + `Alt-z` toggle) |
 | :---: | :---: |
-| ![Splash Screen Preview](docs/screenshots/splash_screen.png) | ![Micro Editor Preview](docs/screenshots/micro_editor.png) |
+| ![Splash Screen Preview](docs/screenshots/splash_screen.jpg) | ![Micro Editor Preview](docs/screenshots/micro_editor.jpg) |
 
 ---
 
@@ -113,7 +121,7 @@ my-arch-setup/
 ├── VERSIONS.md                                # Exact pacman, theme, font, shader & TPM plugin versions
 ├── install.sh                                 # Modular idempotent installer & restorer
 ├── verify.sh                                  # Non-destructive health & drift audit
-├── docs/screenshots/                          # Placeholders for desktop/terminal/lockscreen/sddm previews
+├── docs/screenshots/                          # Desktop, Start Menu, Dolphin, Terminal, Lockscreen, SDDM, Splash & toggle GIF
 ├── assets/
 │   ├── wallpapers/{arch_fill.png,arch_outline.png}
 │   └── fonts/KogniGear.ttf                    # SDDM & lockscreen display font
